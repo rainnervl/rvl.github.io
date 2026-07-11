@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Momentos Tenebrosos - Podcast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@100;400;700;800;900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Geist:wght@100;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#c00301",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#930000",
+                    "on-tertiary-container": "#ffcac2",
+                    "surface": "#131313",
+                    "on-primary-fixed": "#410000",
+                    "on-secondary": "#2f3131",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary": "#c6c6c6",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-fixed-variant": "#454747",
+                    "surface-tint": "#ffb4a8",
+                    "secondary-fixed": "#e2e2e2",
+                    "primary": "#ffb4a8",
+                    "primary-container": "#be0000",
+                    "on-primary-container": "#ffcac2",
+                    "surface-container": "#201f1f",
+                    "surface-bright": "#3a3939",
+                    "on-background": "#e5e2e1",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed-dim": "#ffb4a8",
+                    "outline": "#ad8882",
+                    "on-tertiary-fixed": "#410000",
+                    "surface-dim": "#131313",
+                    "on-primary": "#690000",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-secondary-container": "#b5b5b5",
+                    "secondary-container": "#454747",
+                    "background": "#131313",
+                    "tertiary-container": "#9f3d30",
+                    "tertiary-fixed": "#ffdad4",
+                    "on-surface-variant": "#e7bdb6",
+                    "on-tertiary": "#621109",
+                    "outline-variant": "#5d3f3b",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-variant": "#353534",
+                    "on-surface": "#e5e2e1",
+                    "tertiary": "#ffb4a8",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad4",
+                    "on-tertiary-fixed-variant": "#81281d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "80px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "unit": "4px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Geist"],
+                    "headline-lg": ["Anybody"],
+                    "display-horror": ["Anybody"],
+                    "headline-lg-mobile": ["Anybody"],
+                    "label-mono": ["Space Mono"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-horror": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "36px", "fontWeight": "800"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #be0000, 0 0 20px #be0000; }
+            50% { opacity: 0.5; text-shadow: 0 0 5px #be0000; }
+        }
+        .on-air-pulse {
+            animation: pulse-red 2s infinite ease-in-out;
+        }
+        .distressed-texture {
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            mix-blend-mode: overlay;
+        }
+        .glitch:hover {
+            animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+        @keyframes glitch-anim {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            background: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            opacity: 0.05;
+        }
+        .vignette {
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<div class="grain-overlay"></div>
+<!-- Background Shader Layer -->
+<!-- STITCH_SHADER_START:ANIMATION_3 class="fixed inset-0 w-full h-full opacity-60 z-0" -->
+<div class="fixed inset-0 w-full h-full opacity-60 z-0" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Slow drifting mist
+    float n = noise(uv * 3.0 + u_time * 0.1);
+    float n2 = noise(uv * 6.0 - u_time * 0.05);
+    
+    float mist = smoothstep(0.4, 0.6, n * n2);
+    
+    // Vignette
+    float dist = distance(uv, vec2(0.5));
+    float vignette = 1.0 - smoothstep(0.3, 0.8, dist);
+    
+    vec3 color = vec3(0.07, 0.0, 0.0); // Very dark blood red base
+    color += vec3(0.1, 0.0, 0.0) * mist; // Drifting mist highlight
+    
+    gl_FragColor = vec4(color * vignette, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<!-- VIGNETTE LAYER -->
+<div class="fixed inset-0 z-10 vignette"></div>
+<!-- Top Navigation Anchor -->
+<nav class="fixed top-0 w-full z-50 border-b border-outline-variant bg-surface bg-opacity-90 backdrop-blur-xl flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">mic_external_on</span>
+<h1 class="font-display-horror text-2xl md:text-3xl text-primary uppercase tracking-tighter leading-none">
+                Momentos Tenebrosos
+            </h1>
+</div>
+<div class="hidden md:flex gap-gutter font-label-mono text-label-mono uppercase tracking-widest">
+<a class="text-primary font-bold transition-colors duration-300" href="#">Podcast</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Historias</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Radio Live</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95">notifications</button>
+<div class="h-6 w-px bg-outline-variant"></div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95">mic</button>
+</div>
+</nav>
+<!-- Main Content Canvas (Flyer Style) -->
+<main class="relative z-20 pt-24 pb-section-gap px-margin-mobile md:px-0">
+<div class="max-w-[1000px] mx-auto bg-surface-container-lowest border-x border-outline-variant relative shadow-2xl overflow-hidden min-h-[1400px]">
+<!-- Hero Background Visuals (Absolute Positioned for Flyer Effect) -->
+<div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+<!-- Spooky House Background -->
+<div class="absolute top-0 right-0 w-full h-[600px] bg-cover bg-top" data-alt="A dark, eerie cinematic landscape featuring a Victorian mansion silhouetted against a massive, glowing full moon. Fog crawls through the dead trees in the foreground. The color palette is dominated by deep blacks, charcoal greys, and cold moonlight whites with subtle hints of blood red in the shadows. The mood is high-horror and atmospheric." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwLf5nMqsz7AI74h6Fk_p-nA7lX0WtI1p5TM3aaDHz9Pz2l9wRqHzYeII9PvSxfSpEJpvfJKfDm_TjZEoMfzMNnTo55mTx0VJ0as-iwOowCFo1uOda1Bu3OkMoX-EW6gfc0lp5eucBLykY9ASgg34PU8yaHaotYJWo8WUawKilL8mQ2I8-yWkNpPm7F3rFnv5333enRLZGbndgf9Lt2-5bZukfcLB8S1pw9rokgCmJmYZhkEnAqdDO')"></div>
+<!-- Large Condenser Mic -->
+<div class="absolute top-10 left-[-50px] md:left-4 w-[400px] h-[500px] bg-contain bg-no-repeat opacity-60" data-alt="A high-detail professional studio condenser microphone on a shock mount, appearing dark and metallic. Faint red glints catch the chrome edges. The microphone looks cold and industrial, fitting the macabre industrial aesthetic of a dark radio broadcast. Background is pitch black with swirling mist." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRtLDLuvdAN4a6eZlmMIlrDZxyFruLpzZWvSL-MCYgH6hbodrbmeBTw6P7B9pI1VcrlUK9ehuzxkhgUueF1OA3sueXGMRck89C9w5U7vvhsN0CAzRqxNk3RQE1ijBRjBvyP37IT71t-Foc7UCVAGgaz2pLQyBeSjUr6keEg4LYtTV6GmElh6gezLK9_8_H0j5IjJVLAdu-95ZPj6xby8y1xHgDFytllrDBSEvQJBqu06UtpzRy1I_g')"></div>
+</div>
+<!-- Foreground Content -->
+<div class="relative z-10 flex flex-col items-center pt-16 text-center px-gutter">
+<!-- On Air Header Icon -->
+<div class="mb-6 flex flex-col items-center">
+<div class="w-16 h-16 border-2 border-primary rounded-full flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(190,0,0,0.5)]">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+<span class="font-label-mono text-label-mono text-primary tracking-[0.3em] uppercase">Podcast</span>
+</div>
+<!-- Main Branding -->
+<div class="relative mb-12">
+<h2 class="font-display-horror text-5xl md:text-display-horror text-on-surface leading-tight uppercase relative inline-block">
+                        Momentos
+                        <span class="block text-primary-container drop-shadow-[0_5px_15px_rgba(190,0,0,0.8)] -mt-4 md:-mt-8">Tenebrosos</span>
+</h2>
+<!-- Floating ON AIR Light -->
+<div class="absolute -bottom-4 right-0 md:-right-12 bg-primary-container px-3 py-1 border border-primary text-on-primary font-label-mono text-[10px] tracking-widest on-air-pulse">
+                        ON AIR
+                    </div>
+</div>
+<!-- Main CTA Section -->
+<div class="w-full max-w-2xl mb-12 group cursor-pointer">
+<div class="border-y border-outline-variant py-6 bg-surface-container bg-opacity-30 backdrop-blur-sm relative overflow-hidden transition-all duration-500 hover:bg-opacity-50">
+<div class="flex items-center justify-center gap-6">
+<div class="p-4 border-2 border-primary rounded-full group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl">mic_external_on</span>
+</div>
+<div class="text-left">
+<h3 class="font-headline-lg-mobile md:text-2xl text-on-surface font-bold uppercase leading-tight">
+                                    Envíanos tu audio<br/>
+<span class="text-primary">contando tu momento tenebroso</span>
+</h3>
+</div>
+</div>
+<!-- Decorative Waveform -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary-container opacity-20"></div>
+</div>
+</div>
+<!-- Radio Promotion Bar -->
+<div class="w-full max-w-3xl mb-16 px-6">
+<div class="border border-primary-container p-4 flex items-center justify-center gap-4 bg-primary-container bg-opacity-5 rounded-lg">
+<span class="material-symbols-outlined text-primary">waves</span>
+<p class="font-label-mono text-body-md uppercase tracking-wide">
+                            Para publicarlo y que todos escuchen desde <span class="text-primary font-bold">Dragón Plus.us Radio</span>
+</p>
+</div>
+</div>
+<!-- Feature/Icon Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-3xl mb-20">
+<!-- Retro Radio Image -->
+<div class="relative group">
+<div class="aspect-square bg-cover bg-center border border-outline-variant shadow-2xl transition-transform duration-700 group-hover:scale-105" data-alt="A vintage 1950s wood-grain tabletop radio sitting on a dark surface. The tuning dial glows with a warm, eerie orange light. A red 'ON AIR 24 HS' digital display is superimposed onto the radio screen. Dust motes dance in a sharp shaft of light hitting the radio. Atmospheric and noir style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1B9bLoDvhRbavU54xulgKCk23j0AsFW9LgNieOb9s8J4Jqxd2HjLj1rtYRHhzHuB_9qSI-XoQiSUk4JCEdLSTuRs_8DXqAPEmGDuTlw91cUiH1Et3Sek_jTZvKH4wlQWriMR1LLAMf9y_ZbcLAfo-T31dPjBcU1Kz2Elj15nfNEgS9xzRoP9xg9MwqrAMGJJQsFQjdK16WliEuAzgp7C8Tgjsie9i-QFP5F1N_Z-tNkNq1bqKEtCq')"></div>
+<div class="absolute -bottom-4 -left-4 bg-primary-container text-on-primary px-4 py-2 font-label-mono text-sm">
+                            ON AIR 24 HS
+                        </div>
+</div>
+<!-- Bullet Points -->
+<div class="flex flex-col justify-center gap-8 text-left">
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 flex-shrink-0 border border-primary rounded-full flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary">headphones</span>
+</div>
+<div>
+<h4 class="font-label-mono text-on-surface-variant uppercase text-xs">Experiencia</h4>
+<p class="text-primary font-bold text-lg uppercase leading-none">Audios Inéditos</p>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 flex-shrink-0 border border-primary rounded-full flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary">psychology</span>
+</div>
+<div>
+<h4 class="font-label-mono text-on-surface-variant uppercase text-xs">La voz que ayuda a</h4>
+<p class="text-primary font-bold text-lg uppercase leading-none">Comprender nuestros tiempos</p>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 flex-shrink-0 border border-primary rounded-full flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary">favorite</span>
+</div>
+<div>
+<h4 class="font-label-mono text-on-surface-variant uppercase text-xs">Anímate y</h4>
+<p class="text-primary font-bold text-lg uppercase leading-none">Contamos todo</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Bar -->
+<div class="w-full border-y border-outline-variant py-8 px-gutter grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-surface-container-lowest bg-opacity-80">
+<div class="flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">schedule</span>
+<p class="text-left font-headline-lg-mobile uppercase font-extrabold leading-none">
+                            Escúchanos<br/>Las <span class="text-primary text-4xl">24</span> hs
+                        </p>
+</div>
+<div class="flex items-center justify-center gap-6 relative">
+<div class="text-right">
+<p class="font-label-mono text-xs uppercase text-on-surface-variant">Que cada segundo son</p>
+<p class="font-headline-lg-mobile uppercase font-extrabold"><span class="text-primary">20</span> Palpitaciones</p>
+</div>
+<!-- Pulse Line Canvas Animation -->
+<div class="w-24 h-12 relative overflow-hidden">
+<svg class="w-full h-full stroke-primary fill-none stroke-2" viewbox="0 0 100 40">
+<path d="M0 20 L20 20 L25 10 L30 30 L35 20 L40 20 L45 0 L55 40 L65 20 L100 20">
+<animate attributename="stroke-dasharray" dur="2s" from="0,100" repeatcount="indefinite" to="100,0"></animate>
+</path>
+</svg>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl on-air-pulse" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<!-- Secondary Branding / Story Prompt -->
+<div class="w-full py-16 flex flex-col md:flex-row items-center justify-center gap-12 border-b border-outline-variant">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 bg-contain bg-no-repeat" data-alt="A stylized heraldic dragon logo in distressed white ink on a black background. The dragon is fierce, with sharp wings and a spiked tail, breathing a faint red flame that looks like an audio signal. The style is grungy, industrial, and high-contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBBBeQQuWbE-qBcjNrH9zlq2zEpqhDdPUUQntWOXC4hwFs9a4X91HfwoQou3LpeTjdJE7gWyP3Gbk1zjhWeSe3ocZ1_lJAsHTi2qYlBo22OFVaRTqFdEjqYCTYPOvhHl4qr5Prh4g7wNhHXGwPMscdYPqNBaYyibFEj3DfhUn5O_XNUrKG-oZPjAK1iOX4TNOwAnqRyKmJznXQ0K51JqPBSV_DzrWIE7Y1I0b6zPLoQ1WX9CXfCFVXH')"></div>
+<div class="text-left">
+<h2 class="font-display-horror text-4xl text-on-surface uppercase leading-none">Dragón</h2>
+<p class="text-primary font-bold text-3xl -mt-2 tracking-tighter italic uppercase">Plus.us <span class="text-on-surface">Radio</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4 max-w-sm">
+<span class="material-symbols-outlined text-5xl text-on-surface-variant opacity-30">settings_input_antenna</span>
+<p class="font-body-md italic text-on-surface-variant uppercase text-sm leading-tight">
+                            Tu historia puede ser<br/>
+<span class="text-primary font-bold not-italic">la que otros necesitan escuchar</span>
+</p>
+</div>
+</div>
+<!-- Final Footer / Contacts -->
+<footer class="w-full py-section-gap flex flex-col items-center gap-gutter text-center">
+<div class="flex flex-wrap justify-center gap-8 md:gap-16">
+<a class="flex items-center gap-3 group" href="https://wa.me/595991808440">
+<div class="w-10 h-10 rounded-full border border-primary flex items-center justify-center group-hover:bg-primary transition-all">
+<img alt="WhatsApp" class="w-5 h-5 invert group-hover:invert-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFmz7SnfeQoj4HFnyMEApi4VU-PxHcnJrlpAhgIupkuIQW4vGYUenIiyZIWXysbyZbrCULLP7d9ZukkZ2zHBzb-gGyZJMS3-QGK-rqwjPRt3H1ppGzue55tRLNjMhcOBuJVb7ulBS4vUsyPa0JQrPxtv3-n7ZH2m9kgKlnHltXMoeMMT_WYDmafZTdXQkKRSz0nA7pnpmq6V9ShfJg-xmjrt9fteIi2WjCDTqAJHmvJRcHLBD2n4FJ"/>
+</div>
+<span class="font-label-mono text-body-md uppercase group-hover:text-primary transition-colors">+595 991 808 440</span>
+</a>
+<a class="flex items-center gap-3 group" href="https://dragonplus.us">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">language</span>
+<span class="font-label-mono text-body-md uppercase group-hover:text-primary transition-colors">dragonplus.us</span>
+</a>
+</div>
+<p class="font-label-mono text-[10px] text-on-surface-variant mt-8 opacity-50 uppercase tracking-[0.2em]">
+                        © 2024 MOMENTOS TENEBROSOS. TODOS LOS DERECHOS RESERVADOS.
+                    </p>
+</footer>
+</div>
+</div>
+</main>
+<!-- Floating Interaction FAB (Podcast Link) -->
+<button class="fixed bottom-8 right-8 z-50 w-14 h-14 bg-primary-container text-on-primary rounded-full shadow-[0_0_20px_rgba(190,0,0,0.6)] flex items-center justify-center hover:scale-110 active:scale-90 transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">play_arrow</span>
+</button>
+<script>
+        // Subtle Mouse-follower effect for light flicker
+        document.addEventListener('mousemove', (e) => {
+            const vignette = document.querySelector('.vignette');
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            vignette.style.background = `radial-gradient(circle at ${x}% ${y}%, transparent 10%, rgba(0,0,0,0.85) 80%)`;
+        });
+
+        // Audio Visualizer Mockup interaction
+        const waveforms = document.querySelectorAll('svg animate');
+        document.body.addEventListener('click', () => {
+            waveforms.forEach(anim => {
+                const currentDur = parseFloat(anim.getAttribute('dur'));
+                anim.setAttribute('dur', (currentDur === 2 ? '0.5s' : '2s'));
+            });
+        });
+    </script>
+</body></html>
